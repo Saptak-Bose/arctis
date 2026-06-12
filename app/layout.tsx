@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DM_Sans, Lora } from "next/font/google";
+import { DM_Sans, Geist_Mono, Lora } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { ReactNode } from "react";
@@ -20,6 +20,12 @@ const dmSans = DM_Sans({
   variable: "--font-sans",
 });
 
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+  variable: "--font-mono",
+});
+
 export const metadata: Metadata = {
   title: "Arctis - an AI agentic application builder",
   description:
@@ -38,7 +44,7 @@ export default function RootLayout({
     <ClerkProvider>
       <html lang="en" suppressHydrationWarning>
         <body
-          className={cn(lora.variable, dmSans.variable, "font-sans")}
+          className={cn(lora.variable, dmSans.variable, geistMono.variable, "font-sans")}
           cz-shortcut-listen="true"
         >
           <ThemeProvider
